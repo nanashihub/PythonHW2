@@ -1,0 +1,17 @@
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: task-runner-backend
+    ports:
+      - "8000:8000"
+    environment:
+      DATA_DIR: /app/data
+      TOKEN_TTL_SECONDS: "3600"
+      MAX_PARALLEL_RUNS: "8"
+      # SEED_USERS: "alice:alice-pass,bob:bob-pass,demo:demo"
+    volumes:
+      # БД и файлы результатов хранятся на хосте в ./data
+      - ./data:/app/data
+    restart: unless-stopped
